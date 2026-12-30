@@ -1,0 +1,11 @@
+{% extends 'public.html' %}{% block title %}Student dropout prediction{% endblock %}{% block body %}
+<section class="hero"><div class="container"><div class="row"><div class="col-lg-8"><h1>See who is slipping, while there is still time to help</h1>
+<p class="lead">{{ app_name }} reads attendance, marks, fees and engagement, estimates each student's dropout risk, and tells the mentor why.</p>
+<p class="actions mt-4"><a class="btn btn-light btn-lg" href="{{ url_for('auth.login') }}">Sign in</a><a class="btn btn-outline-light btn-lg" href="{{ url_for('auth.register') }}">Register as a student</a></p></div></div></div>{{ ui.paths() }}</section>
+<section class="py-5 bg-white"><div class="container"><h2 class="fs-3 mb-4">From records to a conversation</h2><ol class="steps">
+<li><h3>Records come together</h3><p>Attendance, internal marks, arrears, fee status, LMS use and library visits sit in one student profile.</p></li>
+<li><h3>Models estimate the risk</h3><p>Seven machine-learning and two deep-learning models are trained and compared. The best one gives a calibrated probability.</p></li>
+<li><h3>SHAP shows the reasons</h3><p>Every result lists the factors that raised or lowered that student's risk.</p></li>
+<li><h3>The mentor decides</h3><p>Suggested actions wait for a teacher's review. Follow-ups and remarks stay with the student's history.</p></li></ol></div></section>
+{% if active %}<section class="py-5"><div class="container"><div class="row g-4 align-items-center"><div class="col-lg-5"><h2 class="fs-3">Current model: {{ active.label }}</h2><p class="muted mt-2 mb-0">Chosen from {{ model_count }} trained models by five-fold cross-validation, then checked on students it had not seen.</p></div>
+<div class="col-lg-7"><div class="kpis mb-0">{% for l, k in [('ROC-AUC','roc_auc'),('Accuracy','accuracy'),('Precision','precision'),('Recall','recall')] %}<div class="kpi"><span>{{ l }}</span><b class="nums">{{ active.metrics[k]|pct if k != 'roc_auc' else '%.3f'|format(active.metrics[k]) }}</b></div>{% endfor %}</div></div></div></div></section>{% endif %}{% endblock %}

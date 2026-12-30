@@ -1,0 +1,14 @@
+Flask==3.0.3
+Werkzeug==3.0.6
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+xgboost==3.0.5
+shap==0.48.0
+torch>=2.4,<3
+joblib==1.4.2
+matplotlib==3.10.3
+seaborn==0.13.2
+reportlab==4.4.1
+openpyxl==3.1.5

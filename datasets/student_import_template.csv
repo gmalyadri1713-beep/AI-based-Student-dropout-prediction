@@ -1,0 +1,3 @@
+student_no,full_name,email,course_code,year_of_study,age,gender,guardian_name,guardian_phone,first_generation,family_income_band,admission_marks,semester,previous_marks,current_marks,internal_marks,practical_marks,arrears,assignment_pct,working_days,present_days,consecutive_absence,total_fee,paid_amount,scholarship,financial_assistance,lms_logins,library_visits,participation,ontime_completion,extracurricular
+26CSE901,Asha Menon,asha901@student.retainedu.example,BE-CSE,2,19,Female,Mohan Menon,9000300901,0,3,82,3,74,76,78,80,0,92,20,19,1,48000,48000,1,0,28,5,7.5,88,2
+26ECE902,Rohit Das,rohit902@student.retainedu.example,BE-ECE,2,20,Male,Kiran Das,9000300902,1,1,61,3,58,44,47,55,3,52,20,12,5,48000,20000,0,0,9,1,3.8,41,0
